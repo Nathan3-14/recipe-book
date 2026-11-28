@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const LightBlue = {
     backgroundColour: "#82b4e3",
     textColour: "#ffffff",
@@ -11,5 +13,6 @@ const LightBlue = {
 export default function Home() {
     return <>
         <h1>This is the home page</h1>
+        <Link to="/recipes/test">Test Recipe</Link>
     </>
 }

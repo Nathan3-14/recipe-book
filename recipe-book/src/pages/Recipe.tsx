@@ -1,0 +1,48 @@
+import { useParams } from "react-router";
+import { db } from "../funcs";
+import { useEffect, useState } from "react";
+import { onValue, ref } from "firebase/database";
+
+type Ingredient = {
+    amount: string,
+    id: string,
+    name: string,
+    modifiers?: string[]
+}
+
+
+export default function Recipe() {
+    const {recipeID} = useParams();
+    const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+    const [steps, setSteps] = useState<string[]>([]);
+
+    const fixStep = (step: string): string => {
+        let newStep = step;
+
+        ingredients.forEach((ingredient) => {
+            newStep = newStep.replace(`_${ingredient.id}`, `${ingredient.name} (${ingredient.amount})`)
+        })
+
+        return newStep;
+    }
+
+    useEffect(() => {
+        return onValue(ref(db, `recipes/${recipeID}`), (snapshot) => {
+            const recipeData: {ingredients: Ingredient[], steps: string[]} = snapshot.val();
+            setIngredients(recipeData.ingredients);
+            setSteps(recipeData.steps);
+        });
+    });
+
+    return <>
+        <h1>This is the recipe for recipe {recipeID}.</h1>
+        <p>Ingredients:</p>
+        <ul>
+            {ingredients.map((ingredient) => <li key={ingredient.id}>{ingredient.name} {ingredient.amount}</li>)}
+        </ul>
+        <p>Steps:</p>
+        <ol>
+            {steps.map((step, index) => <li key={index}>{fixStep(step)}</li>)}
+        </ol>
+    </>
+}

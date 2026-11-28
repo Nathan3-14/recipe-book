@@ -1,5 +1,5 @@
 import {type ComponentPropsWithoutRef} from "react";
-import { NavLink } from "react-router";
+import { Link } from "react-router";
 import styles from "./GoToButton.module.css";
 
 interface GoToButtonProps extends ComponentPropsWithoutRef<"button"> {
@@ -8,5 +8,5 @@ interface GoToButtonProps extends ComponentPropsWithoutRef<"button"> {
 
 
 export default function GoToButton({to, children, ...rest}: GoToButtonProps) {
-    return <NavLink to={to}><button className={styles.button} {...rest}>{children}</button></NavLink>
+    return <Link to={to}><button className={styles.button} {...rest}>{children}</button></Link>
 }

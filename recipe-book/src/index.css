@@ -1,8 +1,12 @@
 :root {
-    --background-colour: #CBC5EA;
-    --text-colour: #313D5A;
-    --secondary-colour: #73628A;
-    --secondary-text-colour: #EAEAEA;
+    --background-colour: #6A795D;
+    --text-colour: #FFFFFF;
+    --secondary-colour: #D9D28B;
+    --secondary-text-colour: #8E9162;
+    /* --background-colour: #e7d6e9;
+    --text-colour: #474f72;
+    --secondary-colour: #526494;
+    --secondary-text-colour: #e7d6e9; */
 }
 
 
