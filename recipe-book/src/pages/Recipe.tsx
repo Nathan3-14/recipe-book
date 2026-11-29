@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { db } from "../funcs";
 import { useEffect, useState } from "react";
 import { onValue, ref } from "firebase/database";
+import type { State } from "../App";
 
 type Ingredient = {
     amount: string,
@@ -11,7 +12,7 @@ type Ingredient = {
 }
 
 
-export default function Recipe() {
+export default function Recipe({state}: {state: State}) {
     const {recipeID} = useParams();
     const [ingredients, setIngredients] = useState<Ingredient[]>([]);
     const [steps, setSteps] = useState<string[]>([]);
