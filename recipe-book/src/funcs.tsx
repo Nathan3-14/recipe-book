@@ -1,9 +1,11 @@
 import { initializeApp } from 'firebase/app';
 import { firebaseConfig } from './s__firebaseConfig'
 import { getDatabase, ref, set } from 'firebase/database';
+import { getAuth } from 'firebase/auth';
 
 export const firebase = initializeApp(firebaseConfig);
 export const db = getDatabase(firebase);
+export const auth = getAuth();
 
 export const commit = async (path: string, data: any) => {
     const newDocumentRef = ref(db, path);

@@ -11,7 +11,7 @@
     left: 0;
     display: grid;
     grid-template-rows: var(--nav-bar-height);
-    grid-template-columns: repeat(3, var(--nav-bar-width));
+    grid-template-columns: repeat(3, var(--nav-bar-width)) 1fr var(--nav-bar-width);
     gap: 15px;
 }
 

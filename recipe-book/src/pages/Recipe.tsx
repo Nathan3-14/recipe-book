@@ -24,6 +24,8 @@ export default function Recipe() {
         })
 
         return newStep;
+        //TODO Make each step a checkbox and add ?1=true&2=true etc. to URL to store them
+        //TODO Add other bits to URL
     }
 
     useEffect(() => {
