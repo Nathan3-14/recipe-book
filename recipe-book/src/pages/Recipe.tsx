@@ -45,7 +45,7 @@ export default function Recipe({state}: {state: State}) {
         </ul>
         <p>Steps:</p>
         <ol>
-            {steps.map((step, index) => <li key={index}>{fixStep(step)}</li>)}
+            {steps.map((step, index) => <li key={index}><input type="checkbox" value="">{fixStep(step)}</input></li>)}
         </ol>
     </>
 }

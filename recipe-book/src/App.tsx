@@ -49,11 +49,11 @@ export default function App() {
     return <BrowserRouter>
         <Routes>
             <Route path="/*" element={<NavBar state={state} />}>
-                <Route index element={<Home />} />
+                <Route index element={<Home state={state}/>} />
                 <Route path="recipes/*">
-                    <Route index element={<RecipeList />} />
-                    <Route path="create" element={<CreateRecipe />} />
-                    <Route path=":recipeID" element={<Recipe />} />
+                    <Route index element={<RecipeList state={state}/>} />
+                    <Route path="create" element={<CreateRecipe state={state}/>} />
+                    <Route path=":recipeID" element={<Recipe state={state}/>} />
                 </Route>
                 <Route path="login/*">
                     <Route index element={<Login state={state} />}/>
