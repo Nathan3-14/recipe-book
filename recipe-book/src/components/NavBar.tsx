@@ -7,11 +7,11 @@ import type { State } from "../App";
 export default function NavBar({state}: {state: State}) {
     return <>
         <div className="nav-bar">
-            <Link to={"/"}>Home Page</Link>
-            <Link to={"/recipes/"}>View Recipes</Link>
-            <Link to={"/recipes/create"}>Create Recipe</Link>
+            <Link to={"/"} className="nav-button">Home Page</Link>
+            <Link to={"/recipes/"} className="nav-button">View Recipes</Link>
+            <Link to={"/recipes/create"} className="nav-button">Create Recipe</Link>
             <p></p>
-            {state.userID == "-1" ? <Link to={"/login"}>Login</Link> : <p>{state.username}</p>}
+            {state.userID == "-1" ? <Link to={"/login"} className="nav-button">Login</Link> : <a href="/account" id="username">{state.username}</a>}
         </div>
         <Outlet />
     </>

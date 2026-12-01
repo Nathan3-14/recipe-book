@@ -7,6 +7,7 @@ export const firebase = initializeApp(firebaseConfig);
 export const db = getDatabase(firebase);
 export const auth = getAuth();
 
+
 export const commit = async (path: string, data: any) => {
     const newDocumentRef = ref(db, path);
     set(newDocumentRef, data).catch((error) => {

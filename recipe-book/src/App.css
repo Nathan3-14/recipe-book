@@ -1,0 +1,11 @@
+body {
+    background-color: var(--background-colour);
+    color: var(--text-colour);
+    font-family: "Monaspace Radon", monospace;
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    padding: 15px;
+}

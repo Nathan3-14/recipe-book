@@ -12,8 +12,8 @@ const LightBlue = {
 }
 
 export default function Home({state}: {state: State}) {
-    return <>
+    return <div className="home page">
         <h1>This is the home page</h1>
         <Link to="/recipes/test">Test Recipe</Link>
-    </>
+    </div>
 }

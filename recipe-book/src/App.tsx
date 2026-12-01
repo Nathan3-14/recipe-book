@@ -4,11 +4,14 @@ import Home from './pages/Home';
 import RecipeList from './pages/RecipeList';
 import CreateRecipe from './pages/CreateRecipe';
 import Recipe from './pages/Recipe';
-import Login from './pages/Login/Login';
+import Login from './pages/User/Login';
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, db } from './funcs';
 import { onValue, ref } from 'firebase/database';
+import "./App.css"
+import Account from './pages/User/Account';
+import Onboarding from './pages/User/Onboarding';
 
 export type State = {
     userEmail: string,
@@ -57,8 +60,9 @@ export default function App() {
                 </Route>
                 <Route path="login/*">
                     <Route index element={<Login state={state} />}/>
-                    <Route path="onboarding" />
+                    <Route path="onboarding" element={<Onboarding state={state} />}/>
                 </Route>
+                <Route path="account" element={<Account state={state} />} />
             </Route>
         </Routes>
     </BrowserRouter>

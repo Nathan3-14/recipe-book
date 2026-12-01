@@ -14,11 +14,3 @@
     font-family: "Monaspace Radon";
     src: url("/src/assets/monaspaceradon.otf")
 }
-
-body {
-    background-color: var(--background-colour);
-    color: var(--text-colour);
-    font-family: "Monaspace Radon", monospace;
-    margin: 0;
-    padding: 0;
-}

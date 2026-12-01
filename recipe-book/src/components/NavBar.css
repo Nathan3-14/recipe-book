@@ -11,11 +11,11 @@
     left: 0;
     display: grid;
     grid-template-rows: var(--nav-bar-height);
-    grid-template-columns: repeat(3, var(--nav-bar-width)) 1fr var(--nav-bar-width);
+    grid-template-columns: repeat(3, var(--nav-bar-width)) 1fr auto;
     gap: 15px;
 }
 
-.nav-bar a {
+.nav-bar .nav-button {
     display: inline-block;
     text-decoration: none;
     text-align: center;
@@ -25,6 +25,13 @@
     border: 3px solid var(--secondary-text-colour);
     border-radius: 5px;
     color: var(--secondary-text-colour);
+}
+
+.nav-bar #username {
+    color: var(--secondary-text-colour);
+    font-weight: bold;
+    width: fit-content;
+    padding-right: 20px;
 }
 
 @media (max-width: 450px) {

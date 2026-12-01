@@ -1,11 +1,12 @@
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { type State } from "../../App"
-import { redirect } from "react-router";
 import { onValue, ref } from "firebase/database";
 import { auth, db } from "../../funcs";
+import { useNavigate } from "react-router";
 
 export default function Login({state}: {state: State}) {
     const providerGoogle = new GoogleAuthProvider();
+    const navigate = useNavigate();
     // const providerEmail = new EmailAuthProvider();
     
 
@@ -25,10 +26,10 @@ export default function Login({state}: {state: State}) {
     };
 
     if (state.userID != "-1") {
-        redirect("/");
+        navigate("/");
     }
 
-    return <>
+    return <div className="login page">
         <button onClick={() => login()}>Login with Google</button><br />
-    </>
+    </div>
 }
