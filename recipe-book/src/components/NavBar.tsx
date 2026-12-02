@@ -11,7 +11,7 @@ export default function NavBar({state}: {state: State}) {
             <Link to={"/recipes/"} className="nav-button">View Recipes</Link>
             <Link to={"/recipes/create"} className="nav-button">Create Recipe</Link>
             <p></p>
-            {state.userID == "-1" ? <Link to={"/login"} className="nav-button">Login</Link> : <a href="/account" id="username">{state.username}</a>}
+            {state.userID == "-1" ? <Link to={"/login"} className="nav-button">Login</Link> : <a href="/account" id="username"><br />{state.username}</a>}
         </div>
         <Outlet />
     </>

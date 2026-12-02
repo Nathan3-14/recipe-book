@@ -15,20 +15,22 @@
     gap: 15px;
 }
 
-.nav-bar .nav-button {
+.nav-bar a {
     display: inline-block;
     text-decoration: none;
     text-align: center;
-    margin: 8px;
-    font-size: medium;
-    background: none;
-    border: 3px solid var(--secondary-text-colour);
-    border-radius: 5px;
     color: var(--secondary-text-colour);
 }
 
+.nav-bar .nav-button {
+    margin: 8px;
+    border: 3px solid var(--secondary-text-colour);
+    font-size: medium;
+    background: none;
+    border-radius: 5px;
+}
+
 .nav-bar #username {
-    color: var(--secondary-text-colour);
     font-weight: bold;
     width: fit-content;
     padding-right: 20px;
