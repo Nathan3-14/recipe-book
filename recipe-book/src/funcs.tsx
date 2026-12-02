@@ -14,3 +14,10 @@ export const commit = async (path: string, data: any) => {
         console.error(`An error occurred while commiting to ${path}: ${error}`)
     })
 };
+
+export type Ingredient = {
+    amount: string,
+    id: string,
+    name: string,
+    modifiers?: string[]
+}
