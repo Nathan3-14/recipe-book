@@ -45,12 +45,14 @@ export default function Recipe({state}: {state: State}) {
     }
 
     useEffect(() => {
-        return onValue(ref(db, `${state.userID}/recipes/${recipeID}`), (snapshot) => {
+        const recipeRef = ref(db, `${state.userID}/recipes/${recipeID}`);
+
+        return onValue(recipeRef, (snapshot) => {
             const recipeData: {ingredients: Ingredient[], steps: string[]} = snapshot.val();
-            setIngredients(recipeData.ingredients);
             setSteps(recipeData.steps);
+            setIngredients(recipeData.ingredients);
         });
-    });
+    }, [recipeID, state.userID]);
 
     return <div className="recipe page">
         <h1>This is the recipe for recipe {recipeID}.</h1>

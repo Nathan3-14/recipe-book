@@ -37,7 +37,7 @@ export default function App() {
     };
 
     useEffect(() => {
-        onAuthStateChanged(auth, (user) => {
+        return onAuthStateChanged(auth, (user) => {
             if (user) {
                 setUserID(user.uid);
                 onValue(ref(db, `${user.uid}`), (snapshot) => {
