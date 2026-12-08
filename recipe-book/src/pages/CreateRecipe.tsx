@@ -1,5 +1,7 @@
+import { Group, Layer, Rect, Stage } from "react-konva";
 import type { State } from "../App";
 import { commit, type Ingredient } from "../funcs";
+import { useState } from "react";
 
 export default function CreateRecipe({state}: {state: State}) {
     const createRecipe = (recipeID: string, recipeName: string, ingredients: Ingredient[], steps: string[]) => {
@@ -13,9 +15,20 @@ export default function CreateRecipe({state}: {state: State}) {
         );
     };
 
+    const [steps, setSteps] = useState<string[]>([]);
+
     return <div className="create-recipe page">
         <h1>This is CreateRecipe</h1>
-        <button onClick={() => createRecipe(
+        
+        <div id="steps-container">
+            {steps.map((step, index) => {
+                return <div key={index}>
+                    <input type="number" />
+                </div>
+            })}
+        </div>
+        
+        {/* <button onClick={() => createRecipe(
             "rocketpasta",
             "Rocket Pasta",
             [
@@ -38,6 +51,6 @@ export default function CreateRecipe({state}: {state: State}) {
                 "Drain and add the pasta",
                 "Enjoy!"
             ]
-        )}>Create Recipe</button>
+        )}>Create Recipe</button> */}
     </div>
 }
