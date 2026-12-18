@@ -21,3 +21,8 @@ export type Ingredient = {
     name: string,
     modifiers?: string[]
 }
+
+export type Step = {
+    stepNumber: number,
+    stepText: string
+}
