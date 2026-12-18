@@ -1,6 +1,8 @@
 import type { State } from "../App";
 import { commit, type Ingredient, type Step } from "../funcs";
 import { useState } from "react";
+import upArrow from "../assets/arrow_up.svg"
+import downArrow from "../assets/arrow_down.svg"
 
 export default function CreateRecipe({state}: {state: State}) {
     const createRecipe = (recipeID: string, recipeName: string, ingredients: Ingredient[], steps: string[]) => {
@@ -15,32 +17,31 @@ export default function CreateRecipe({state}: {state: State}) {
     };
 
     const [steps, setSteps] = useState<Step[]>([]);
-    const setStepNumber = (targetStepNumber: number, newStepNumber: number) => {
+    const swapSteps = (stepNumberA: number, stepNumberB: number) => {
+        if (stepNumberB < 0) {return}
+        if (stepNumberB >= steps.length) {return}
+        
         let newSteps: Step[] = [];
-        steps.forEach((oldStep) => { ///TODO ensure all references are correct, dont use index, Maybe rewrite entirely?
-            if (oldStep.stepNumber == targetStepNumber) {newSteps.push({stepNumber: newStepNumber, stepText: oldStep.stepText})}
-            else {
-                if (oldStep.stepNumber <= newStepNumber && oldStep.stepNumber >= targetStepNumber) {
-                    newSteps.push({stepNumber: oldStep.stepNumber-1, stepText: oldStep.stepText})
-                } else {
-                    newSteps.push(oldStep)
-                }
+        steps.forEach((step) => {
+            if (step.stepNumber == stepNumberA) {
+                newSteps.push({stepNumber: stepNumberB, stepText: step.stepText});
+            } else if (step.stepNumber == stepNumberB) {
+                newSteps.push({stepNumber: stepNumberA, stepText: step.stepText});
+            } else {
+                newSteps.push(step);
             }
         });
-
-        console.log(`stepnumber says`);
-        console.log(newSteps);
         setSteps(newSteps);
-    }
-    const setStepText = (targetStepNumber: number, newStepText: string) => {
+    };
+    const setStepText = (stepNumber: number, newStepText: string) => {
         let newSteps: Step[] = [];
-        steps.forEach((oldStep, index) => {
-            if (index == targetStepNumber) {newSteps.push({stepNumber: oldStep.stepNumber, stepText: newStepText})}
-            else {newSteps.push(oldStep)}
+        steps.forEach((step) => {
+            if (step.stepNumber == stepNumber) {
+                newSteps.push({stepNumber: step.stepNumber, stepText: newStepText})
+            } else {
+                newSteps.push(step);
+            }
         });
-
-        console.log(`steptext says`);
-        console.log(newSteps);
         setSteps(newSteps);
     }
 
@@ -48,9 +49,10 @@ export default function CreateRecipe({state}: {state: State}) {
         <h1>This is CreateRecipe</h1>
         
         <div id="steps-container">
-            {steps.sort((a, b) => {return a.stepNumber - b.stepNumber}).map((step, index) => {
-                return <div key={index}>
-                    <input type="number" value={step.stepNumber} onChange={(e) => {setStepNumber(step.stepNumber, +e.target.value)}} />
+            {steps.sort((a, b) => {return a.stepNumber - b.stepNumber}).map((step) => {
+                return <div key={step.stepNumber}>
+                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><img src={upArrow}/></button>
+                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><img src={downArrow}/></button>
                     <input type="text" value={step.stepText} onChange={(e) => setStepText(step.stepNumber, e.target.value)}/>
                 </div>
             })}
