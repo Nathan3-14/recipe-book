@@ -1,8 +1,10 @@
 import type { State } from "../App";
 import { commit, type Ingredient, type Step } from "../funcs";
 import { useState } from "react";
-import upArrow from "../assets/arrow_up.svg"
-import downArrow from "../assets/arrow_down.svg"
+import upArrowIcon from "../assets/arrow_up.svg";
+import downArrowIcon from "../assets/arrow_down.svg";
+import addIcon from "../assets/add.svg"
+import "./CreateRecipe.css"
 
 export default function CreateRecipe({state}: {state: State}) {
     const createRecipe = (recipeID: string, recipeName: string, ingredients: Ingredient[], steps: string[]) => {
@@ -48,17 +50,22 @@ export default function CreateRecipe({state}: {state: State}) {
     return <div className="create-recipe page">
         <h1>This is CreateRecipe</h1>
         
-        <div id="steps-container">
-            {steps.sort((a, b) => {return a.stepNumber - b.stepNumber}).map((step) => {
-                return <div key={step.stepNumber}>
-                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><img src={upArrow}/></button>
-                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><img src={downArrow}/></button>
-                    <input type="text" value={step.stepText} onChange={(e) => setStepText(step.stepNumber, e.target.value)}/>
-                </div>
-            })}
-        </div>
+        <button onClick={() => {}}>Create Recipe</button>
 
-        <button onClick={() => {setSteps([...steps, {stepNumber: steps.length, stepText: "..."}])}}>New Step</button>
+        <h3>Ingredients</h3>
+
+        <h3>Steps</h3>
+        <ol id="steps-container">
+            {steps.sort((a, b) => {return a.stepNumber - b.stepNumber}).map((step) => {
+                return <li key={step.stepNumber}>
+                    <input className="step-text-input" type="text" value={step.stepText} onChange={(e) => setStepText(step.stepNumber, e.target.value)}/>
+                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><img src={upArrowIcon}/></button>
+                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><img src={downArrowIcon}/></button>
+                </li>
+            })}
+        </ol>
+        <button onClick={() => {setSteps([...steps, {stepNumber: steps.length, stepText: "..."}])}}><img src={addIcon}/></button>
+
         
         {/* <button onClick={() => createRecipe(
             "rocketpasta",
