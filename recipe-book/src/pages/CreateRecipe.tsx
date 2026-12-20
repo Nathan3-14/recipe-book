@@ -1,7 +1,7 @@
 import type { State } from "../App";
 import { commit, type Ingredient, type Step } from "../funcs";
 import { useState } from "react";
-import upArrowIcon from "../assets/arrow_up.svg";
+import { ArrowUpIcon, ArrowDownIcon, AddIcon, BinIcon } from "../assets/Icons";
 import downArrowIcon from "../assets/arrow_down.svg";
 import addIcon from "../assets/add.svg"
 import "./CreateRecipe.css"
@@ -47,24 +47,34 @@ export default function CreateRecipe({state}: {state: State}) {
         setSteps(newSteps);
     }
 
+    const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+
     return <div className="create-recipe page">
         <h1>This is CreateRecipe</h1>
         
         <button onClick={() => {}}>Create Recipe</button>
 
         <h3>Ingredients</h3>
+        <ul id="ingredients-container">
+            {ingredients.map((ingredient) => {
+                return <li>{ingredient.name}</li>
+            })}
+        </ul>
 
         <h3>Steps</h3>
         <ol id="steps-container">
             {steps.sort((a, b) => {return a.stepNumber - b.stepNumber}).map((step) => {
                 return <li key={step.stepNumber}>
                     <input className="step-text-input" type="text" value={step.stepText} onChange={(e) => setStepText(step.stepNumber, e.target.value)}/>
-                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><img src={upArrowIcon}/></button>
-                    <button onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><img src={downArrowIcon}/></button>
+                    <div className="button-container">
+                        <button className="icon-button" onClick={() => {}}><BinIcon colour="#f47373"/></button>
+                        <button className="icon-button" onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><ArrowUpIcon colour="#8E9162"/></button>
+                        <button className="icon-button" onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><ArrowDownIcon colour="#8E9162"/></button>
+                    </div>
                 </li>
             })}
         </ol>
-        <button onClick={() => {setSteps([...steps, {stepNumber: steps.length, stepText: "..."}])}}><img src={addIcon}/></button>
+        <button onClick={() => {setSteps([...steps, {stepNumber: steps.length, stepText: "..."}])}}><AddIcon colour="#8E9162"/></button>
 
         
         {/* <button onClick={() => createRecipe(
