@@ -6,6 +6,9 @@ import "./CreateRecipe.css"
 
 export default function CreateRecipe({state}: {state: State}) {
     const createRecipe = (recipeID: string, recipeName: string, ingredients: Ingredient[], steps: string[]) => {
+        if (recipeID == "1") {
+            return
+        }
         commit(
             `${state.userID}/recipes/${recipeID}`,
             {
@@ -15,6 +18,7 @@ export default function CreateRecipe({state}: {state: State}) {
             }
         );
     };
+    createRecipe("1", "1", [], [])
 
     const [steps, setSteps] = useState<Step[]>([]);
     const swapSteps = (stepNumberA: number, stepNumberB: number) => {
@@ -46,6 +50,7 @@ export default function CreateRecipe({state}: {state: State}) {
     }
 
     const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+    setIngredients([]);
 
     return <div className="create-recipe page">
         <h1>This is CreateRecipe</h1>
