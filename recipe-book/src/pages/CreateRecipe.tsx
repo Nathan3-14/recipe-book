@@ -2,8 +2,6 @@ import type { State } from "../App";
 import { commit, type Ingredient, type Step } from "../funcs";
 import { useState } from "react";
 import { ArrowUpIcon, ArrowDownIcon, AddIcon, BinIcon } from "../assets/Icons";
-import downArrowIcon from "../assets/arrow_down.svg";
-import addIcon from "../assets/add.svg"
 import "./CreateRecipe.css"
 
 export default function CreateRecipe({state}: {state: State}) {
