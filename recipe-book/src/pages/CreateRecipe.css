@@ -3,15 +3,23 @@
 }
 
 .button-container {
-    display: grid;
+    display: inline-flex;
     width: fit-content;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-row: 1fr;
-    gap: 3px;
 }
 
 .icon-button {
     border-radius: 50%;
     border: 0;
     aspect-ratio: 1;
+    margin: 3px;
+}
+
+
+#delete-button {
+    transition: opacity 0.2s;
+    opacity: 0;
+}
+
+.button-container:hover #delete-button {
+    opacity: 1;
 }

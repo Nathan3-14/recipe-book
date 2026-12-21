@@ -2,9 +2,12 @@ import type { State } from "../App";
 import { commit, type Ingredient, type NewIngredient, type Step } from "../funcs";
 import { useState } from "react";
 import { ArrowUpIcon, ArrowDownIcon, AddIcon, BinIcon } from "../assets/Icons";
+import ShortUniqueId from "short-unique-id"
 import "./CreateRecipe.css"
 
 export default function CreateRecipe({state}: {state: State}) {
+    const uid = new ShortUniqueId({length: 5});
+
     const createRecipe = (recipeID: string, recipeName: string, ingredients: Ingredient[], steps: string[]) => {
         if (recipeID == "1") {
             return
@@ -63,7 +66,7 @@ export default function CreateRecipe({state}: {state: State}) {
         let newIngredients: Ingredient[] = [];
         ingredients.forEach((ingredient) => {
             if (ingredient.id == ingredientID) {
-                let newIngredient: Ingredient = {amount: "-1", id: "-1", name: "-1", modifiers: []};
+                let newIngredient: Ingredient = {amount: "-1kg", id: "-1", name: "-1", modifiers: []};
                 if (newValues.amount) {newIngredient.amount = newValues.amount}
                 if (newValues.id) {newIngredient.id = newValues.id}
                 if (newValues.name) {newIngredient.name = newValues.name}
@@ -91,10 +94,13 @@ export default function CreateRecipe({state}: {state: State}) {
                 return <li>
                     <input type="text" value={ingredient.name} onChange={(e) => {setIngredientName(ingredient.id, e.target.value)}}/>
                      ({ingredient.id})
+                    <input type="text" value={ingredient.amount} onChange={(e) => {setIngredientAmount(ingredient.id, e.target.value)}}/>
                 </li>
             })}
         </ul>
-        <button onClick={() => {setIngredients([...ingredients, {"id": "a", "name": "A", "amount": "1", "modifiers": []}])}}><AddIcon colour="#8E9162"/></button>
+        <button onClick={() => {
+            setIngredients([...ingredients, {"id": uid.rnd(), "name": "A", "amount": "1kg", "modifiers": []}]);
+        }}><AddIcon colour="#8E9162"/></button>
 
         <h3>Steps</h3>
         <ol id="steps-container">
@@ -102,9 +108,9 @@ export default function CreateRecipe({state}: {state: State}) {
                 return <li key={step.stepNumber}>
                     <input className="step-text-input" type="text" value={step.stepText} onChange={(e) => setStepText(step.stepNumber, e.target.value)}/>
                     <div className="button-container">
-                        <button className="icon-button" onClick={() => {removeStep(step.stepNumber)}}><BinIcon colour="#f47373"/></button>
                         <button className="icon-button" onClick={() => {swapSteps(step.stepNumber, step.stepNumber-1)}}><ArrowUpIcon colour="#8E9162"/></button>
                         <button className="icon-button" onClick={() => {swapSteps(step.stepNumber, step.stepNumber+1)}}><ArrowDownIcon colour="#8E9162"/></button>
+                        <button className="icon-button" id="delete-button" onClick={() => {removeStep(step.stepNumber)}}><BinIcon colour="#f47373"/></button>
                     </div>
                 </li>
             })}
