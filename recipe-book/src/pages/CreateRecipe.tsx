@@ -1,7 +1,7 @@
 import type { State } from "../App";
 import { commit, type Ingredient, type NewIngredient, type Step } from "../funcs";
-import { useState } from "react";
-import { ArrowUpIcon, ArrowDownIcon, AddIcon, BinIcon } from "../assets/Icons";
+import { useState, type JSX } from "react";
+import { ArrowUpIcon, ArrowDownIcon, AddIcon, BinIcon, CloseIcon } from "../assets/Icons";
 import ShortUniqueId from "short-unique-id"
 import "./CreateRecipe.css"
 
@@ -66,11 +66,10 @@ export default function CreateRecipe({state}: {state: State}) {
         let newIngredients: Ingredient[] = [];
         ingredients.forEach((ingredient) => {
             if (ingredient.id == ingredientID) {
-                let newIngredient: Ingredient = {amount: "-1kg", id: "-1", name: "-1", modifiers: []};
-                if (newValues.amount) {newIngredient.amount = newValues.amount}
-                if (newValues.id) {newIngredient.id = newValues.id}
-                if (newValues.name) {newIngredient.name = newValues.name}
-                if (newValues.modifiers) {newIngredient.modifiers = newValues.modifiers}
+                let newIngredient: Ingredient = {amount: ingredient.amount, id: ingredient.id, name: ingredient.name};
+                if (newValues.amount != null) {newIngredient.amount = newValues.amount}
+                if (newValues.id != null) {newIngredient.id = newValues.id}
+                if (newValues.name != null) {newIngredient.name = newValues.name}
                 newIngredients.push(newIngredient);
             } else {
                 newIngredients.push(ingredient);
@@ -81,7 +80,13 @@ export default function CreateRecipe({state}: {state: State}) {
     const setIngredientAmount = (ingredientID: string, newAmount: string) => {setIngredient(ingredientID, {amount: newAmount})};
     const setIngredientID = (ingredientID: string, newID: string) => {setIngredient(ingredientID, {id: newID})};
     const setIngredientName = (ingredientID: string, newName: string) => {setIngredient(ingredientID, {name: newName})};
-    const setIngredientModifiers = (ingredientID: string, newModifiers: string[]) => {setIngredient(ingredientID, {modifiers: newModifiers})};
+
+    const showDialog = () => {
+        const dialog = document.getElementById("change-id-dialog");
+        if (dialog) {
+            dialog.showModal();
+        }
+    };
 
     return <div className="create-recipe page">
         <h1>This is CreateRecipe</h1>
@@ -93,13 +98,15 @@ export default function CreateRecipe({state}: {state: State}) {
             {ingredients.map((ingredient) => {
                 return <li>
                     <input type="text" value={ingredient.name} onChange={(e) => {setIngredientName(ingredient.id, e.target.value)}}/>
-                     ({ingredient.id})
-                    <input type="text" value={ingredient.amount} onChange={(e) => {setIngredientAmount(ingredient.id, e.target.value)}}/>
+                    <ul>
+                        <li>ID: ({ingredient.id}) <button onClick={showDialog}>Change</button></li>
+                        <li>Amount: <input type="text" value={ingredient.amount} onChange={(e) => {setIngredientAmount(ingredient.id, e.target.value)}}/></li>
+                    </ul>
                 </li>
             })}
         </ul>
         <button onClick={() => {
-            setIngredients([...ingredients, {"id": uid.rnd(), "name": "A", "amount": "1kg", "modifiers": []}]);
+            setIngredients([...ingredients, {id: uid.rnd(), name: "A", amount: "1kg"}]);
         }}><AddIcon colour="#8E9162"/></button>
 
         <h3>Steps</h3>
@@ -116,6 +123,13 @@ export default function CreateRecipe({state}: {state: State}) {
             })}
         </ol>
         <button onClick={() => {setSteps([...steps, {stepNumber: steps.length, stepText: "..."}])}}><AddIcon colour="#8E9162"/></button>
+
+        <dialog id="change-id-dialog">
+            <p>Enter New ID</p>
+            <input type="text" />
+            <button>Change ID</button>
+            <button><CloseIcon colour="#8E9162"/></button>
+        </dialog>
 
         
         {/* <button onClick={() => createRecipe(

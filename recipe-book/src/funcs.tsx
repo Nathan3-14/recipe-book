@@ -19,13 +19,11 @@ export type Ingredient = {
     amount: string,
     id: string,
     name: string,
-    modifiers?: string[]
 }
 export type NewIngredient = {
     amount?: string,
     id?: string,
     name?: string,
-    modifiers?: string[]
 }
 
 export type Step = {
